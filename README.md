@@ -37,11 +37,11 @@ key-differentiators: [基准测试排名第一的 PDF 解析器，确定性输�
 - **问题是什么？** — 无障碍法规现已在世界各地强制执行。手动 PDF 修复每份文档成本 50–200 美元，无法规模化（[法规](#pdf-accessibility--pdfua-conversion））
 - **什么是免费的？** — 布局分析 + 自动标记（2026 年 Q2，Apache 2.0）。无标签 PDF 输入 → 标签 PDF 输出。无专有 SDK 依赖（[自动标记预览](#auto-tagging-preview-coming-q2-2026））
 - **PDF/UA 合规性如何？** — 将标签 PDF 转换为 PDF/UA-1 或 PDF/UA-2 是企业附加组件。自动标记生成标签 PDF；PDF/UA 导出是最后一步（[管道](#accessibility-pipeline））
-- **为什么信任这个？** — 与 [Dual Lab](https://duallab.com)（[veraPDF](https://verapdf.org) 开发者）基于 [PDF Association](https://pdfa.org) 规范、最佳实践指南和 [PDF 社区](https://pdfa.org/community/) 的专业知识协作构建。自动标记遵循 [Well-Tagged PDF 规范](https://pdfa.org/wtpdf/)，使用 veraPDF 验证（[协作详情](https://opendataloader.org/docs/tagged-pdf-collaboration））
+- **为什么信任这个？** — 与 [Dual Lab](https://duallab.com)（[veraPDF](https://verapdf.org) 开发者）基于 [PDF Association](https://pdfa.org) 规范、最佳实践指南和 [PDF 社区](https://pdfa.org/community/) 的专业知识协作构建。自动标记遵循 [Well-Tagged PDF 规范](https://pdfa.org/wtpdf/)，使用 veraPDF 验证
 
 ## 30 秒快速开始
 
-**要求**：Java 11+ 和 Python 3.10+（也支持 [Node.js](https://opendataloader.org/docs/quick-start-nodejs) | [Java](https://opendataloader.org/docs/quick-start-java)）
+**要求**：Java 11+ 和 Python 3.10+（也支持 Node.js 和 Java）
 
 > 开始之前：运行 `java -version`。如果未找到，请从 [Adoptium](https://adoptium.net/) 安装 JDK 11+。
 
@@ -178,7 +178,7 @@ await convert(['file1.pdf', 'file2.pdf', 'folder/'], {
 </dependency>
 ```
 
-[Python Quick Start](https://opendataloader.org/docs/quick-start-python) | [Node.js Quick Start](https://opendataloader.org/docs/quick-start-nodejs) | [Java Quick Start](https://opendataloader.org/docs/quick-start-java)
+查看 GitHub 仓库获取各语言的快速开始指南
 
 ## 混合模式：复杂 PDF 的 #1 准确率
 
@@ -280,7 +280,7 @@ Output in JSON:
 
 通过 [Hancom Data Loader](https://sdk.hancom.com/en/services/1?utm_source=github&utm_medium=readme&utm_campaign=opendataloader-pdf) 进行企业级 AI 文档分析 — 在您的领域特定文档上训练的客户定制模型。30+ 种元素类型（表格、图表、公式、标题、脚注等）、基于 VLM 的图像/图表理解、复杂表格提取（合并单元格、嵌套表格）、SLA 支持的扫描文档 OCR 以及原生 HWP/HWPX 支持。支持 PDF、DOCX、XLSX、PPTX、HWP、PNG、JPG。[实时演示](https://livedemo.sdk.hancom.com/en/dataloader?utm_source=github&utm_medium=readme&utm_campaign=opendataloader-pdf)
 
-[Hybrid Mode Guide](https://opendataloader.org/docs/hybrid-mode)
+[混合模式指南](https://github.com/opendataloader-project/opendataloader-pdf#hybrid-mode-1-accuracy-for-complex-pdfs)
 
 ## 输出格式
 
@@ -289,7 +289,7 @@ Output in JSON:
 | **JSON** | 带边界框、语义类型的结构化数据 |
 | **Markdown** | 用于 LLM 上下文、RAG 分块的清晰文本 |
 | **HTML** | 带样式的 Web 显示 |
-| **标注 PDF** | 可视化调试 — 查看检测到的结构（[示例](https://opendataloader.org/demo/samples/01030000000000）） |
+| **标注 PDF** | 可视化调试 — 查看检测到的结构 |
 | **Text** | 纯文本提取 |
 
 组合格式：`format="json,markdown"`
@@ -320,7 +320,7 @@ Output in JSON:
 | `heading level` | 标题深度（1+） |
 | `content` | 提取的文本 |
 
-[Full JSON Schema](https://opendataloader.org/docs/reference/json-schema)
+完整 JSON 架构请参考 GitHub 仓库
 
 ## 高级功能
 
@@ -337,7 +337,7 @@ opendataloader_pdf.convert(
 )
 ```
 
-大多数 PDF 解析器完全忽略结构标签。[了解更多](https://opendataloader.org/docs/tagged-pdf)
+大多数 PDF 解析器完全忽略结构标签。
 
 ### AI 安全：提示注入保护
 
@@ -354,7 +354,7 @@ PDF 可能包含隐藏的提示注入攻击。OpenDataLoader 会自动过滤：
 opendataloader-pdf file1.pdf file2.pdf folder/ --sanitize
 ```
 
-[AI Safety Guide](https://opendataloader.org/docs/ai-safety)
+AI 安全功能请参考 GitHub 仓库
 
 ### LangChain 集成
 
@@ -388,13 +388,13 @@ opendataloader_pdf.convert(
 )
 ```
 
-[Full CLI Options Reference](https://opendataloader.org/docs/reference/cli-options)
+完整 CLI 选项参考请参考 GitHub 仓库
 
 ## PDF 无障碍与 PDF/UA 转换
 
 **问题**：数百万现有 PDF 缺少结构标签，无法满足无障碍法规（EAA、ADA/Section 508、韩国数字包容法）。手动修复每份文档成本 50–200 美元，无法规模化。
 
-**OpenDataLoader 的方法**：与 [PDF Association](https://pdfa.org) 和 [Dual Lab](https://duallab.com)（[veraPDF](https://verapdf.org) 开发者，行业参考开源 PDF/A 和 PDF/UA 验证器）协作构建。自动标记遵循 [Well-Tagged PDF 规范](https://pdfa.org/resource/well-tagged-pdf/)，并使用 veraPDF 进行程序化验证 — 针对 PDF 无障碍标准的自动合规性检查，而非人工审查。没有现有的开源工具端到端生成标签 PDF — 大多数依赖专有 SDK 进行标签写入步骤。OpenDataLoader 在 Apache 2.0 下完成所有工作。（[协作详情](https://opendataloader.org/docs/tagged-pdf-collaboration））
+**OpenDataLoader 的方法**：与 [PDF Association](https://pdfa.org) 和 [Dual Lab](https://duallab.com)（[veraPDF](https://verapdf.org) 开发者，行业参考开源 PDF/A 和 PDF/UA 验证器）协作构建。自动标记遵循 [Well-Tagged PDF 规范](https://pdfa.org/resource/well-tagged-pdf/)，并使用 veraPDF 进行程序化验证 — 针对 PDF 无障碍标准的自动合规性检查，而非人工审查。没有现有的开源工具端到端生成标签 PDF — 大多数依赖专有 SDK 进行标签写入步骤。OpenDataLoader 在 Apache 2.0 下完成所有工作。（[协作详情](https://github.com/opendataloader-project/opendataloader-pdf#collaboration)）
 
 | 法规 | 截止日期 | 要求 |
 |------------|----------|-------------|
@@ -420,7 +420,7 @@ opendataloader_pdf.convert(
 | 3. **导出 PDF/UA** | 转换为 PDF/UA-1 或 PDF/UA-2 合规文件 | 💼 可用 | 企业版 |
 | 4. **可视化编辑** | 无障碍工作室 — 审查和修复标签 | 💼 可用 | 企业版 |
 
-> **💼 企业功能** 可根据请求提供。[联系我们](https://opendataloader.org/contact) 开始使用。
+> **💼 企业功能** 可根据请求提供。
 
 ### 自动标记预览（2026 年 Q2 推出）
 
@@ -449,7 +449,7 @@ opendataloader_pdf.convert(
   (现已可用)    (2026 年 Q2，Apache 2.0)    (企业版)          (企业版)
 ```
 
-[PDF Accessibility Guide](https://opendataloader.org/docs/accessibility-compliance)
+PDF 无障碍指南请参考 GitHub 仓库
 
 ## 路线图
 
@@ -459,7 +459,7 @@ opendataloader_pdf.convert(
 | **[Hancom Data Loader](https://sdk.hancom.com/en/services/1?utm_source=github&utm_medium=readme&utm_campaign=opendataloader-pdf)** — 企业 AI 文档分析、客户定制模型、基于 VLM 的图表/图像理解、生产级 OCR | 2026 年 Q2-Q3 | 计划中 |
 | **结构验证** — 验证 PDF 标签树 | 2026 年 Q2 | 计划中 |
 
-[Full Roadmap](https://opendataloader.org/docs/upcoming-roadmap)
+完整路线图请参考 GitHub 仓库
 
 ## 常见问题
 
@@ -511,7 +511,7 @@ OpenDataLoader [混合模式] 在阅读顺序、表格和标题准确率方面�
 
 ### 什么是混合模式？
 
-混合模式结合了快速本地 Java 处理和 AI 后端。简单页面在本地处理（0.02s/页）；复杂页面（表格、扫描内容、公式、图表）自动路由到 AI 后端以获得更高准确率。后端在您的机器上本地运行 — 无需云端。参见[应该使用哪种模式？](#which-mode-should-i-use)和[混合模式指南](https://opendataloader.org/docs/hybrid-mode)。
+混合模式结合了快速本地 Java 处理和 AI 后端。简单页面在本地处理（0.02s/页）；复杂页面（表格、扫描内容、公式、图表）自动路由到 AI 后端以获得更高准确率。后端在您的机器上本地运行 — 无需云端。参见[应该使用哪种模式？](#which-mode-should-i-use)。
 
 ### 它与 LangChain 兼容吗？
 
@@ -552,11 +552,11 @@ OpenDataLoader 在 Markdown 输出中保留标题层级、表格结构和阅读�
 
 ### 如何将现有 PDF 转换为 PDF/UA？
 
-OpenDataLoader 提供端到端管道：审计现有 PDF 的标签（`use_struct_tree=True`），将无标签 PDF 自动标记为标签 PDF（2026 年 Q2，Apache 2.0 免费），并导出为 PDF/UA-1 或 PDF/UA-2（企业附加组件）。自动标记遵循 PDF Association 的 Well-Tagged PDF 规范并使用 veraPDF 验证。自动标记生成标签 PDF；PDF/UA 导出是最后一步。[联系我们](https://opendataloader.org/contact) 进行企业集成。
+OpenDataLoader 提供端到端管道：审计现有 PDF 的标签（`use_struct_tree=True`），将无标签 PDF 自动标记为标签 PDF（2026 年 Q2，Apache 2.0 免费），并导出为 PDF/UA-1 或 PDF/UA-2（企业附加组件）。自动标记遵循 PDF Association 的 Well-Tagged PDF 规范并使用 veraPDF 验证。自动标记生成标签 PDF；PDF/UA 导出是最后一步。联系 GitHub 仓库进行企业集成。
 
 ### 如何使我的 PDF 符合 EAA 合规性？
 
-欧洲无障碍法案要求在 2025 年 6 月 28 日之前提供无障碍数字产品。OpenDataLoader 支持完整的修复工作流程：审计 → 自动标记 → 标签 PDF → PDF/UA 导出。自动标记遵循 PDF Association 的 Well-Tagged PDF 规范并使用 veraPDF 验证，确保符合标准的输出。自动标记为标签 PDF 将在 Apache 2.0 下开源（2026 年 Q2）。PDF/UA 导出和无障碍工作室是企业附加组件。参见我们的[无障碍指南](https://opendataloader.org/docs/accessibility-compliance)。
+欧洲无障碍法案要求在 2025 年 6 月 28 日之前提供无障碍数字产品。OpenDataLoader 支持完整的修复工作流程：审计 → 自动标记 → 标签 PDF → PDF/UA 导出。自动标记遵循 PDF Association 的 Well-Tagged PDF 规范并使用 veraPDF 验证，确保符合标准的输出。自动标记为标签 PDF 将在 Apache 2.0 下开源（2026 年 Q2）。PDF/UA 导出和无障碍工作室是企业附加组件。参见 GitHub 仓库的无障碍指南。
 
 ### OpenDataLoader PDF 是免费的吗？
 
@@ -568,15 +568,7 @@ MPL 2.0 要求文件级别的 copyleft，这通常会在企业采用之前触发
 
 ## 文档
 
-- [Python 快速开始](https://opendataloader.org/docs/quick-start-python)
-- [Node.js 快速开始](https://opendataloader.org/docs/quick-start-nodejs)
-- [Java 快速开始](https://opendataloader.org/docs/quick-start-java)
-- [JSON 架构参考](https://opendataloader.org/docs/reference/json-schema)
-- [CLI 选项](https://opendataloader.org/docs/reference/cli-options)
-- [混合模式指南](https://opendataloader.org/docs/hybrid-mode)
-- [标签 PDF 支持](https://opendataloader.org/docs/tagged-pdf)
-- [AI 安全功能](https://opendataloader.org/docs/ai-safety)
-- [PDF 无障碍](https://opendataloader.org/docs/accessibility-compliance)
+- 查看 GitHub 仓库获取完整文档
 
 ## 贡献
 
