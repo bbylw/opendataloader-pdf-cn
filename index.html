@@ -287,7 +287,7 @@
           <div class="border-t border-border/50 pt-4">
             <p class="text-sm text-warn">自动标记：布局分析 → 标签 PDF，与 PDF Association 和 veraPDF 协作</p>
           </div>
-          <span class="tag bg-warn/10 text-warn mt-4">2026 年 Q2</span>
+          <span class="tag bg-success/10 text-success mt-4">已发布</span>
         </div>
       </div>
     </div>
@@ -339,7 +339,7 @@
             <table class="w-full data-table">
               <tbody>
                 <tr><td class="text-white">标签 PDF 结构提取</td><td class="text-right"><span class="tag bg-success/10 text-success text-xs">免费</span></td></tr>
-                <tr><td class="text-white">自动标记 → 标签 PDF</td><td class="text-right"><span class="tag bg-warn/10 text-warn text-xs">Q2 2026</span></td></tr>
+                <tr><td class="text-white">自动标记 → 标签 PDF</td><td class="text-right"><span class="tag bg-success/10 text-success text-xs">免费</span></td></tr>
                 <tr><td class="text-white">PDF/UA-1 · PDF/UA-2 导出</td><td class="text-right"><span class="tag bg-[#a78bfa]/10 text-[#a78bfa] text-xs">企业版</span></td></tr>
                 <tr><td class="text-white">无障碍工作室（可视化编辑器）</td><td class="text-right"><span class="tag bg-[#a78bfa]/10 text-[#a78bfa] text-xs">企业版</span></td></tr>
               </tbody>
@@ -413,6 +413,7 @@
               <th>表格</th>
               <th>标题</th>
               <th>速度 (s/页)</th>
+              <th>许可证</th>
             </tr>
           </thead>
           <tbody>
@@ -423,6 +424,16 @@
               <td class="font-mono text-white">0.928</td>
               <td class="font-mono text-muted">0.821</td>
               <td class="font-mono text-muted">0.463</td>
+              <td class="font-mono text-muted">Apache-2.0</td>
+            </tr>
+            <tr>
+              <td class="text-white">nutrient</td>
+              <td class="font-mono text-white">0.885</td>
+              <td class="font-mono text-muted">0.925</td>
+              <td class="font-mono text-muted">0.708</td>
+              <td class="font-mono text-muted">0.819</td>
+              <td class="font-mono font-semibold text-success">0.008</td>
+              <td class="font-mono text-muted">商业</td>
             </tr>
             <tr>
               <td class="text-white">docling</td>
@@ -431,14 +442,7 @@
               <td class="font-mono text-muted">0.887</td>
               <td class="font-mono font-semibold text-sky">0.824</td>
               <td class="font-mono text-muted">0.762</td>
-            </tr>
-            <tr>
-              <td class="text-white">nutrient</td>
-              <td class="font-mono text-white">0.880</td>
-              <td class="font-mono text-muted">0.924</td>
-              <td class="font-mono text-muted">0.662</td>
-              <td class="font-mono text-muted">0.811</td>
-              <td class="font-mono text-muted">0.230</td>
+              <td class="font-mono text-muted">MIT</td>
             </tr>
             <tr>
               <td class="text-white">marker</td>
@@ -447,6 +451,7 @@
               <td class="font-mono text-muted">0.808</td>
               <td class="font-mono text-muted">0.796</td>
               <td class="font-mono text-muted">53.932</td>
+              <td class="font-mono text-muted">GPL-3.0</td>
             </tr>
             <tr>
               <td class="text-white">unstructured [hi_res]</td>
@@ -455,6 +460,7 @@
               <td class="font-mono text-muted">0.588</td>
               <td class="font-mono text-muted">0.749</td>
               <td class="font-mono text-muted">3.008</td>
+              <td class="font-mono text-muted">Apache-2.0</td>
             </tr>
             <tr>
               <td class="text-white">opendataloader（本地）</td>
@@ -463,6 +469,7 @@
               <td class="font-mono text-muted">0.489</td>
               <td class="font-mono text-muted">0.739</td>
               <td class="font-mono font-semibold text-success">0.015</td>
+              <td class="font-mono text-muted">Apache-2.0</td>
             </tr>
             <tr>
               <td class="text-white">mineru</td>
@@ -471,6 +478,7 @@
               <td class="font-mono text-muted">0.873</td>
               <td class="font-mono text-muted">0.743</td>
               <td class="font-mono text-muted">5.962</td>
+              <td class="font-mono text-muted">AGPL-3.0</td>
             </tr>
             <tr>
               <td class="text-muted">pymupdf4llm</td>
@@ -479,6 +487,7 @@
               <td class="font-mono text-muted">0.401</td>
               <td class="font-mono text-muted">0.412</td>
               <td class="font-mono text-muted">0.091</td>
+              <td class="font-mono text-muted">AGPL-3.0</td>
             </tr>
           </tbody>
         </table>
@@ -493,14 +502,14 @@
           <span class="font-mono text-sm text-accent w-12 text-right">0.907</span>
         </div>
         <div class="flex items-center gap-4">
+          <span class="w-44 text-sm text-muted truncate">nutrient</span>
+          <div class="flex-1 bg-border/30 rounded-full h-1.5"><div class="bench-bar" style="width: 88.5%; background: linear-gradient(90deg, #60a5fa, #93c5fd);"></div></div>
+          <span class="font-mono text-sm text-muted w-12 text-right">0.885</span>
+        </div>
+        <div class="flex items-center gap-4">
           <span class="w-44 text-sm text-muted truncate">docling</span>
           <div class="flex-1 bg-border/30 rounded-full h-1.5"><div class="bench-bar" style="width: 88.2%; background: linear-gradient(90deg, #60a5fa, #93c5fd);"></div></div>
           <span class="font-mono text-sm text-muted w-12 text-right">0.882</span>
-        </div>
-        <div class="flex items-center gap-4">
-          <span class="w-44 text-sm text-muted truncate">nutrient</span>
-          <div class="flex-1 bg-border/30 rounded-full h-1.5"><div class="bench-bar" style="width: 88.0%; background: linear-gradient(90deg, #60a5fa, #93c5fd);"></div></div>
-          <span class="font-mono text-sm text-muted w-12 text-right">0.880</span>
         </div>
         <div class="flex items-center gap-4">
           <span class="w-44 text-sm text-muted truncate">marker</span>
@@ -551,7 +560,7 @@
             <tr>
               <td class="text-white">非英语扫描 PDF</td>
               <td><span class="tag bg-accent/10 text-accent text-xs">混合 + OCR</span></td>
-              <td class="font-mono text-xs text-muted">--ocr-lang "ko,en"</td>
+              <td class="font-mono text-xs text-muted">--ocr-engine &lt;engine&gt; --ocr-lang &lt;codes&gt;</td>
             </tr>
             <tr>
               <td class="text-white">数学公式</td>
@@ -562,6 +571,16 @@
               <td class="text-white">需要描述的图表</td>
               <td><span class="tag bg-sky/10 text-sky text-xs">混合 + 图片</span></td>
               <td class="font-mono text-xs text-muted">--enrich-picture-description</td>
+            </tr>
+            <tr>
+              <td class="text-white">需要嵌套小节（RAG 分块）</td>
+              <td><span class="tag bg-accent/10 text-accent text-xs">混合 + 标题层级</span></td>
+              <td class="font-mono text-xs text-muted">--heading-hierarchy</td>
+            </tr>
+            <tr>
+              <td class="text-white">需要无障碍的无标签 PDF</td>
+              <td><span class="tag bg-success/10 text-success text-xs">自动标记</span></td>
+              <td class="font-mono text-xs text-muted">--format tagged-pdf</td>
             </tr>
           </tbody>
         </table>
@@ -574,7 +593,7 @@
     <div class="max-w-[1400px] mx-auto px-6">
       <div class="reveal text-center mb-16">
         <h2 class="font-heading font-bold text-3xl md:text-4xl tracking-tighter text-white mb-4">快速开始</h2>
-        <p class="text-muted">Java 11+ · Python 3.10+ · Node.js · Java SDK</p>
+        <p class="text-muted">Java 11+ · Python 3.11+ · Node.js · Java SDK</p>
       </div>
 
       <div class="grid lg:grid-cols-3 gap-6">
@@ -696,7 +715,7 @@ opendataloader_pdf.<span class="text-sky">convert</span>(
         <div class="reveal space-y-4" style="transition-delay: 0.1s;">
           <div class="bg-card rounded-2xl border border-border/50 p-6">
             <h4 class="font-heading font-semibold text-white mb-2">OCR — 扫描 PDF</h4>
-            <p class="text-sm text-muted mb-3">基于图像的 PDF，80+ 种语言</p>
+            <p class="text-sm text-muted mb-3">基于图像的 PDF，80+ 种语言，可选 EasyOCR、Tesseract、RapidOCR 等引擎</p>
             <div class="code-block"><pre class="font-mono text-xs !p-3"><code>opendataloader-pdf-hybrid --force-ocr --ocr-lang "ko,en"</code></pre></div>
           </div>
 
@@ -710,6 +729,12 @@ opendataloader_pdf.<span class="text-sky">convert</span>(
             <h4 class="font-heading font-semibold text-white mb-2">图表描述 — AI 生成</h4>
             <p class="text-sm text-muted mb-3">为图表和图像生成描述，适用于 RAG 和替代文本</p>
             <div class="code-block"><pre class="font-mono text-xs !p-3"><code>opendataloader-pdf-hybrid --enrich-picture-description</code></pre></div>
+          </div>
+
+          <div class="bg-card rounded-2xl border border-border/50 p-6">
+            <h4 class="font-heading font-semibold text-white mb-2">标题层级 — 嵌套小节</h4>
+            <p class="text-sm text-muted mb-3">从大纲、章节编号和视觉样式推断 H1–H6，便于 RAG 分块</p>
+            <div class="code-block"><pre class="font-mono text-xs !p-3"><code>opendataloader-pdf-hybrid --heading-hierarchy</code></pre></div>
           </div>
         </div>
       </div>
@@ -798,7 +823,7 @@ opendataloader_pdf.<span class="text-sky">convert</span>(
           <span class="font-heading font-bold text-accent/30 text-4xl absolute top-4 right-5">02</span>
           <h4 class="font-heading font-semibold text-white mb-2">自动标记</h4>
           <p class="text-sm text-muted">为无标签 PDF 生成结构标签 → 标签 PDF</p>
-          <span class="tag bg-warn/10 text-warn text-xs mt-3">Q2 2026 · Apache 2.0</span>
+          <span class="tag bg-success/10 text-success text-xs mt-3">已发布 · Apache 2.0</span>
         </div>
         <div class="bg-card rounded-2xl border border-border/50 p-6 relative">
           <span class="font-heading font-bold text-accent/30 text-4xl absolute top-4 right-5">03</span>
@@ -812,6 +837,13 @@ opendataloader_pdf.<span class="text-sky">convert</span>(
           <p class="text-sm text-muted">无障碍工作室 — 审查和修复标签</p>
           <span class="tag bg-[#a78bfa]/10 text-[#a78bfa] text-xs mt-3">企业版</span>
         </div>
+      </div>
+
+      <!-- Auto-tagging usage -->
+      <div class="reveal bg-card rounded-2xl border border-border/50 p-7 mb-6">
+        <h3 class="font-heading font-semibold text-white mb-2">自动标记：无标签 PDF → 标签 PDF</h3>
+        <p class="text-sm text-muted mb-4">生成带结构标签（标题、段落、列表、表格、阅读顺序）的屏幕阅读器可读 PDF，Apache 2.0 免费。</p>
+        <div class="code-block"><pre class="font-mono text-xs !p-4"><code>opendataloader-pdf --format tagged-pdf file1.pdf file2.pdf folder/</code></pre></div>
       </div>
 
       <!-- Standards & collab -->
@@ -848,13 +880,6 @@ opendataloader_pdf.<span class="text-sky">convert</span>(
 
       <div class="reveal max-w-3xl mx-auto space-y-4">
         <div class="flex items-center gap-5 bg-card rounded-xl border border-border/50 p-5">
-          <span class="tag bg-warn/10 text-warn text-xs flex-shrink-0">Q2 2026</span>
-          <div>
-            <p class="font-heading font-semibold text-white text-sm">自动标记 → 标签 PDF</p>
-            <p class="text-xs text-muted">从无标签 PDF 生成标签 PDF，Apache 2.0 免费</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-5 bg-card rounded-xl border border-border/50 p-5">
           <span class="tag bg-sky/10 text-sky text-xs flex-shrink-0">Q2-Q3</span>
           <div>
             <p class="font-heading font-semibold text-white text-sm">Hancom Data Loader</p>
@@ -862,7 +887,7 @@ opendataloader_pdf.<span class="text-sky">convert</span>(
           </div>
         </div>
         <div class="flex items-center gap-5 bg-card rounded-xl border border-border/50 p-5">
-          <span class="tag bg-success/10 text-success text-xs flex-shrink-0">Q2 2026</span>
+          <span class="tag bg-success/10 text-success text-xs flex-shrink-0">Q3 2026</span>
           <div>
             <p class="font-heading font-semibold text-white text-sm">结构验证</p>
             <p class="text-xs text-muted">验证 PDF 标签树</p>
@@ -916,7 +941,7 @@ opendataloader_pdf.<span class="text-sky">convert</span>(
             <svg class="faq-chevron w-5 h-5 text-muted flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="faq-answer">
-            <p class="text-sm text-muted leading-relaxed pb-5">数字 PDF 文本提取开箱即用。扫描 PDF 使用混合模式 + <code class="font-mono text-accent text-xs">--force-ocr --ocr-lang "ko,en"</code>（或 ja、ch_sim、ch_tra）。</p>
+            <p class="text-sm text-muted leading-relaxed pb-5">数字 PDF 文本提取开箱即用。扫描 PDF 使用混合模式 + <code class="font-mono text-accent text-xs">--force-ocr --ocr-lang "ko,en"</code>（或 ja、ch_sim、ch_tra），并可在样本文档上比较不同 OCR 引擎的结果。</p>
           </div>
         </div>
 
@@ -946,7 +971,7 @@ opendataloader_pdf.<span class="text-sky">convert</span>(
             <svg class="faq-chevron w-5 h-5 text-muted flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="faq-answer">
-            <p class="text-sm text-muted leading-relaxed pb-5">完整工作流程：审计 → 自动标记 → 标签 PDF → PDF/UA 导出。遵循 Well-Tagged PDF 规范并使用 veraPDF 验证。自动标记将在 Apache 2.0 下开源（Q2 2026）。PDF/UA 导出为企业附加组件。</p>
+            <p class="text-sm text-muted leading-relaxed pb-5">完整工作流程：审计 → 自动标记 → 标签 PDF → PDF/UA 导出。遵循 Well-Tagged PDF 规范并使用 veraPDF 验证。自动标记在 Apache 2.0 下开源。PDF/UA 导出为企业附加组件。</p>
           </div>
         </div>
       </div>

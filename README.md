@@ -2,7 +2,7 @@
 name: opendataloader-pdf
 category: PDF 数据提取，PDF 无障碍自动化
 license: Apache-2.0
-solves: [PDF 转换为 RAG/LLM 管道的结构化数据，自动化 PDF 无障碍合规 — 布局分析 + 自动标记为标签 PDF（首个开源端到端）]
+solves: [PDF 转换为 RAG/LLM 管道的结构化数据，加速 PDF 无障碍修复 — 布局分析 + 自动标记为标签 PDF，作为 PDF/UA 的基础（首个开源端到端）]
 input: PDF 文件（数字、扫描、标签）
 output: Markdown，JSON（带边界框），HTML，标签 PDF，PDF/UA（企业版）
 sdk: Python，Node.js，Java
@@ -32,16 +32,16 @@ key-differentiators: [基准测试排名第一的 PDF 解析器，确定性输�
 - **表格、公式、图像、图表？** — 支持。复杂/无边框表格、LaTeX 公式和 AI 生成的图片/图表描述均通过混合模式实现（[混合模式](#hybrid-mode-1-accuracy-for-complex-pdfs））
 - **如何用于 RAG？** — `pip install opendataloader-pdf`，3 行代码完成转换。输出用于分块的结构化 Markdown、用于来源引用的带边界框 JSON，以及 HTML。提供 LangChain 集成。支持 Python、Node.js、Java SDK（[快速开始](#get-started-in-30-seconds) | [LangChain](#langchain-integration））
 
-♿ **PDF 无障碍自动化** — 同一个布局分析引擎也支持自动标记。首个端到端生成标签 PDF 的开源工具（2026 年 Q2 推出）。
+♿ **PDF 无障碍自动化** — 大规模地将无标签 PDF 自动标记为屏幕阅读器可读的标签 PDF。首个端到端生成标签 PDF 的开源工具。
 
 - **问题是什么？** — 无障碍法规现已在世界各地强制执行。手动 PDF 修复每份文档成本 50–200 美元，无法规模化（[法规](#pdf-accessibility--pdfua-conversion））
-- **什么是免费的？** — 布局分析 + 自动标记（2026 年 Q2，Apache 2.0）。无标签 PDF 输入 → 标签 PDF 输出。无专有 SDK 依赖（[自动标记预览](#auto-tagging-preview-coming-q2-2026））
+- **什么是免费的？** — 布局分析 + 自动标记（Apache 2.0）。无标签 PDF 输入 → 标签 PDF 输出。无专有 SDK 依赖（[自动标记](#自动标记)）
 - **PDF/UA 合规性如何？** — 将标签 PDF 转换为 PDF/UA-1 或 PDF/UA-2 是企业附加组件。自动标记生成标签 PDF；PDF/UA 导出是最后一步（[管道](#accessibility-pipeline））
 - **为什么信任这个？** — 与 [Dual Lab](https://duallab.com)（[veraPDF](https://verapdf.org) 开发者）基于 [PDF Association](https://pdfa.org) 规范、最佳实践指南和 [PDF 社区](https://pdfa.org/community/) 的专业知识协作构建。自动标记遵循 [Well-Tagged PDF 规范](https://pdfa.org/wtpdf/)，使用 veraPDF 验证（[协作详情](https://opendataloader.org/docs/tagged-pdf-collaboration））
 
 ## 30 秒快速开始
 
-**要求**：Java 11+ 和 Python 3.10+（也支持 [Node.js](https://opendataloader.org/docs/quick-start-nodejs) | [Java](https://opendataloader.org/docs/quick-start-java)）
+**要求**：Java 11+ 和 Python 3.11+（也支持 [Node.js](https://opendataloader.org/docs/quick-start-nodejs) | [Java](https://opendataloader.org/docs/quick-start-java)）
 
 > 开始之前：运行 `java -version`。如果未找到，请从 [Adoptium](https://adoptium.net/) 安装 JDK 11+。
 
@@ -70,7 +70,7 @@ opendataloader_pdf.convert(
 |---------|----------|--------|
 | **PDF 解析时结构丢失** — 阅读顺序错误、表格损坏、无元素坐标 | 确定性本地 PDF 转 Markdown/JSON（带边界框），XY-Cut++ 阅读顺序 | 已发布 |
 | **复杂表格、扫描 PDF、公式、图表** 需要 AI 级理解 | 混合模式将复杂页面路由到 AI 后端（基准测试排名第一） | 已发布 |
-| **PDF 无障碍合规** — EAA、ADA、Section 508 强制执行。手动修复每份文档 $50–200 | 自动标记：布局分析 → 标签 PDF（免费，2026 年 Q2）。与 PDF Association 和 veraPDF 验证协作构建。PDF/UA 导出（企业附加组件） | 自动标记：2026 年 Q2 |
+| **手动 PDF 修复成本** — 无障碍法规（EAA、ADA、Section 508）要求标签 PDF。手动修复每份文档 $50–200 | 将无标签 PDF 自动标记为标签 PDF（免费，Apache 2.0）。PDF/UA 工作流的基础；完整的 PDF/UA-1/2 导出是企业附加组件 | 自动标记：已发布。PDF/UA 导出：企业版 |
 
 ## 功能矩阵
 
@@ -91,7 +91,7 @@ opendataloader_pdf.convert(
 | AI 安全（提示注入过滤） | 是 | 免费 |
 | 页眉/页脚/水印过滤 | 是 | 免费 |
 | **无障碍** | | |
-| 自动标记 → 无标签 PDF 转标签 PDF | 2026 年 Q2 推出 | 免费（Apache 2.0） |
+| 自动标记 → 无标签 PDF 转标签 PDF | 是 | 免费（Apache 2.0） |
 | PDF/UA-1、PDF/UA-2 导出 | 💼 可用 | 企业版 |
 | 无障碍工作室（可视化编辑器） | 💼 可用 | 企业版 |
 | **限制** | | |
@@ -102,20 +102,20 @@ opendataloader_pdf.convert(
 
 **opendataloader-pdf [混合模式] 在阅读顺序、表格和标题提取准确率方面整体排名第一（0.907）**。
 
-| Engine | Overall | Reading Order | Table | Heading | Speed (s/page) |
-|--------|---------|---------------|-------|---------|----------------|
-| **opendataloader [hybrid]** | **0.907** | **0.934** | **0.928** | 0.821 | 0.463 |
-| docling | 0.882 | 0.898 | 0.887 | **0.824** | 0.762 |
-| nutrient | 0.880 | 0.924 | 0.662 | 0.811 | 0.230 |
-| marker | 0.861 | 0.890 | 0.808 | 0.796 | 53.932 |
-| unstructured [hi_res] | 0.841 | 0.904 | 0.588 | 0.749 | 3.008 |
-| edgeparse | 0.837 | 0.894 | 0.717 | 0.706 | 0.036 |
-| opendataloader | 0.831 | 0.902 | 0.489 | 0.739 | **0.015** |
-| mineru | 0.831 | 0.857 | 0.873 | 0.743 | 5.962 |
-| pymupdf4llm | 0.732 | 0.885 | 0.401 | 0.412 | 0.091 |
-| unstructured | 0.686 | 0.882 | 0.000 | 0.388 | 0.077 |
-| markitdown | 0.589 | 0.844 | 0.273 | 0.000 | 0.114 |
-| liteparse | 0.576 | 0.866 | 0.000 | 0.000 | 1.061 |
+| 引擎 | 整体 | 阅读顺序 | 表格 | 标题 | 速度 (s/页) | 许可证 |
+|--------|---------|---------------|-------|---------|----------------|---------|
+| **opendataloader [hybrid]** | **0.907** | **0.934** | **0.928** | 0.821 | 0.463 | Apache-2.0 |
+| nutrient | 0.885 | 0.925 | 0.708 | 0.819 | **0.008** | 商业 |
+| docling | 0.882 | 0.898 | 0.887 | **0.824** | 0.762 | MIT |
+| marker | 0.861 | 0.890 | 0.808 | 0.796 | 53.932 | GPL-3.0 |
+| unstructured [hi_res] | 0.841 | 0.904 | 0.588 | 0.749 | 3.008 | Apache-2.0 |
+| edgeparse | 0.837 | 0.894 | 0.717 | 0.706 | 0.036 | Apache-2.0 |
+| opendataloader | 0.831 | 0.902 | 0.489 | 0.739 | 0.015 | Apache-2.0 |
+| mineru | 0.831 | 0.857 | 0.873 | 0.743 | 5.962 | AGPL-3.0 |
+| pymupdf4llm | 0.732 | 0.885 | 0.401 | 0.412 | 0.091 | AGPL-3.0 |
+| unstructured | 0.686 | 0.882 | 0.000 | 0.388 | 0.077 | Apache-2.0 |
+| markitdown | 0.589 | 0.844 | 0.273 | 0.000 | 0.114 | MIT |
+| liteparse | 0.576 | 0.866 | 0.000 | 0.000 | 1.061 | Apache-2.0 |
 
 > 分数归一化到 [0, 1]。准确率越高越好；速度越低越好。**粗体** = 最佳。[完整基准测试详情](https://github.com/opendataloader-project/opendataloader-bench)
 
@@ -130,10 +130,11 @@ opendataloader_pdf.convert(
 | 标准数字 PDF | 快速（默认） | `pip install opendataloader-pdf` | 无需 | `opendataloader-pdf file1.pdf file2.pdf folder/` |
 | 复杂或嵌套表格 | **混合模式** | `pip install "opendataloader-pdf[hybrid]"` | `opendataloader-pdf-hybrid --port 5002` | `opendataloader-pdf --hybrid docling-fast file1.pdf file2.pdf folder/` |
 | 扫描/图像 PDF | 混合模式 + OCR | `pip install "opendataloader-pdf[hybrid]"` | `opendataloader-pdf-hybrid --port 5002 --force-ocr` | `opendataloader-pdf --hybrid docling-fast file1.pdf file2.pdf folder/` |
-| 非英语扫描 PDF | 混合模式 + OCR | `pip install "opendataloader-pdf[hybrid]"` | `opendataloader-pdf-hybrid --port 5002 --force-ocr --ocr-lang "ko,en"` | `opendataloader-pdf --hybrid docling-fast file1.pdf file2.pdf folder/` |
+| 非英语扫描 PDF | 混合模式 + OCR | `pip install "opendataloader-pdf[hybrid]"` | `opendataloader-pdf-hybrid --port 5002 --force-ocr --ocr-engine <engine> --ocr-lang <codes>` — 参见[选择 OCR 引擎](#choosing-an-ocr-engine) | `opendataloader-pdf --hybrid docling-fast file1.pdf file2.pdf folder/` |
 | 数学公式 | 混合模式 + 公式 | `pip install "opendataloader-pdf[hybrid]"` | `opendataloader-pdf-hybrid --enrich-formula` | `opendataloader-pdf --hybrid docling-fast --hybrid-mode full file1.pdf file2.pdf folder/` |
 | 需要描述的图表 | 混合模式 + 图片 | `pip install "opendataloader-pdf[hybrid]"` | `opendataloader-pdf-hybrid --enrich-picture-description` | `opendataloader-pdf --hybrid docling-fast --hybrid-mode full file1.pdf file2.pdf folder/` |
-| 需要无障碍的无标签 PDF | 自动标记 → 标签 PDF | 2026 年 Q2 推出 | — | — |
+| 需要嵌套小节用于 RAG 分块 | 混合模式 + 标题层级 | `pip install "opendataloader-pdf[hybrid]"` | `opendataloader-pdf-hybrid --port 5002 --heading-hierarchy` | `opendataloader-pdf --hybrid docling-fast file1.pdf file2.pdf folder/` |
+| 需要无障碍的无标签 PDF | 自动标记 → 标签 PDF | `pip install opendataloader-pdf` | 无需 | `opendataloader-pdf --format tagged-pdf file1.pdf file2.pdf folder/` |
 
 ## 快速开始
 
@@ -184,6 +185,8 @@ await convert(['file1.pdf', 'file2.pdf', 'folder/'], {
 
 混合模式结合了快速本地 Java 处理和 AI 后端。简单页面在本地处理（0.02s）；复杂页面路由到 AI 以获得 +90% 的表格准确率。
 
+> **不要与标记 PDF 上的 `--use-struct-tree` 同时使用。** `--use-struct-tree` 优先，因此**不会**调用混合后端（会记录警告）。如果要用混合后端，请去掉 `--use-struct-tree`。
+
 ```bash
 pip install -U "opendataloader-pdf[hybrid]"
 ```
@@ -212,6 +215,23 @@ opendataloader_pdf.convert(
 )
 ```
 
+**Python，无需第二个终端** — `HybridServer` 在 `with` 块期间启动后端服务器，并在块结束后停止：
+
+```python
+import opendataloader_pdf
+
+# 服务器只加载一次模型。首次启动可能需要数分钟来下载模型
+with opendataloader_pdf.HybridServer() as server:
+    opendataloader_pdf.convert(
+        input_path=["file1.pdf", "file2.pdf", "folder/"],
+        output_dir="output/",
+        hybrid="docling-fast",
+        hybrid_url=server.url
+    )
+```
+
+在 `args` 中给出服务器选项，与 `opendataloader-pdf-hybrid` 相同：`HybridServer(args=["--force-ocr", "--ocr-lang", "ko,en"])`。服务器在 127.0.0.1 的可用端口上监听（`port=` 可指定端口）。其日志输出到 stderr。
+
 ### 扫描 PDF 的 OCR
 
 对于没有可选择文本的基于图像的 PDF，使用 `--force-ocr` 启动后端：
@@ -226,7 +246,44 @@ opendataloader-pdf-hybrid --port 5002 --force-ocr
 opendataloader-pdf-hybrid --port 5002 --force-ocr --ocr-lang "ko,en"
 ```
 
-支持的语言：`en`、`ko`、`ja`、`ch_sim`、`ch_tra`、`de`、`fr`、`ar` 等。
+上述语言代码用于默认引擎（EasyOCR）：`en`、`ko`、`ja`、`ch_sim`、`ch_tra`、`de`、`fr`、`ar` 等。
+
+#### 选择 OCR 引擎
+
+OCR 质量因引擎、语言和文档本身（扫描分辨率、字体、布局）而异。没有一种引擎对所有文档都最好，因此在处理整个集合之前，请用若干代表性页面在多个引擎上运行并比较输出。
+
+通过 `--ocr-engine` 选择引擎。每个引擎为 `--ocr-lang` 使用自己的语言代码体系：
+
+| 引擎 | `--ocr-engine` | `--ocr-lang` 示例 | 平台 / 额外安装 |
+|--------|----------------|----------------------|--------------------------|
+| EasyOCR（默认） | `easyocr` | `ko,en`（ISO 639-1） | 包含在 `opendataloader-pdf[hybrid]` 中 |
+| RapidOCR | `rapidocr` | `korean`（RapidOCR 代码：`en`、`ch`、`japan`、`korean`……） | `pip install rapidocr onnxruntime` |
+| Tesseract（CLI） | `tesseract` | `kor,eng`（ISO 639-2） | Tesseract 二进制 + 语言数据（例如 `tesseract-ocr-kor`） |
+| Tesseract（Python 绑定） | `tesserocr` | `kor,eng`（ISO 639-2） | `pip install tesserocr` + libtesseract |
+| Apple Vision | `ocrmac` | `ko-KR,en-US`（BCP-47） | 仅限 macOS，`pip install ocrmac` |
+| NVIDIA Nemotron OCR | `nemotron-ocr` | `multilingual` 或 `english` | Linux x86_64 + CUDA，`pip install "docling[feat-ocr-nemotron]"` |
+| 自动 | `auto` | 不可配置 | Docling 选择一个可用的引擎 |
+
+要在样本上比较引擎，为每个引擎启动一个服务器，并将同一文件发送给每个服务器。
+
+**终端 1** — EasyOCR 服务器：
+
+```bash
+opendataloader-pdf-hybrid --port 5002 --force-ocr --ocr-engine easyocr --ocr-lang "ko,en"
+```
+
+**终端 2** — Tesseract 服务器：
+
+```bash
+opendataloader-pdf-hybrid --port 5003 --force-ocr --ocr-engine tesseract --ocr-lang "kor,eng"
+```
+
+**终端 3** — 将同一份样本发送给两者：
+
+```bash
+opendataloader-pdf sample.pdf --hybrid docling-fast --hybrid-mode full --hybrid-url http://localhost:5002 -o out-easyocr
+opendataloader-pdf sample.pdf --hybrid docling-fast --hybrid-mode full --hybrid-url http://localhost:5003 -o out-tesseract
+```
 
 ### 公式提取（LaTeX）
 
@@ -267,14 +324,61 @@ opendataloader-pdf --hybrid docling-fast --hybrid-mode full file1.pdf file2.pdf 
 Output in JSON:
 ```json
 {
-  "type": "picture",
+  "type": "image",
+  "pdfua_tag": "Figure",
+  "id": 285,
   "page number": 1,
   "bounding box": [72.0, 400.0, 540.0, 650.0],
-  "description": "A bar chart showing waste generation by region from 2016 to 2030..."
+  "alt": "A bar chart showing waste generation by region from 2016 to 2030...",
+  "alt_source": "ai-generated"
 }
 ```
 
+`alt_source` 表示文本来源：`original`（PDF 自带的 /Alt）、`ai-generated`，或 `missing` — 当其为 `missing` 时，完全没有 `alt` 字段。
+
+使用 `--enrich-picture-description` 时，每张图片都会发送给模型，无论其大小。服务器会按请求报告统计，因此未返回描述的图片会出现在日志中，而不仅是输出中：
+
+```
+picture_description pictures=4 described=4
+```
+
+成本随图片数量而非大小增长：一个 40×20 pt 的 logo 与整页图表的花费大致相同，而在 CPU 上一张图片可能耗时超过一分钟。因此充满图标的文档每页需要数分钟，且转换是串行执行的，其他请求必须等待。
+`--picture-area-threshold 0.05` 只让模型处理至少覆盖页面 5% 的图片：
+
+```
+picture_description pictures=4 described=1 skipped=3 threshold=0.05
+```
+
+设置了阈值时，跳过会以 INFO 级别记录；未设置阈值时会以 WARNING 级别记录 — 此时并没有要求丢弃它们，值得检查原因。
+
 > 使用 SmolVLM (256M)，一个轻量级视觉模型。通过 `--picture-description-prompt` 支持自定义提示。
+> 由于图片数量来自上传的文件，可被不受信任的调用方访问的服务器应设置 `--picture-area-threshold`，并用 `--max-file-size` 限制单个文件可请求的转换工作量。该限制在收到请求体后应用，因此限制的是转换成本，而不是上传带宽或临时磁盘。
+
+### 标题层级
+
+布局模型将区域标记为章节标题，但不带深度，因此默认所有标题都返回为 1 级，小节与文档标题处于相同深度。扁平标题使得在为 RAG 分块时难以区分章节标题和文档标题。
+
+`--heading-hierarchy` 推断深度 — 首先来自 PDF 大纲，然后来自章节编号（`1.` → `1.1` → `1.1.1`），最后来自视觉样式：
+
+```bash
+# 服务器
+opendataloader-pdf-hybrid --port 5002 --heading-hierarchy
+
+# 客户端 — 无需额外参数
+opendataloader-pdf --hybrid docling-fast file1.pdf file2.pdf folder/
+```
+
+```diff
+  # 3. Methodology
+- # 3.1. Multi-Object Rectification Network
+++ ## 3.1. Multi-Object Rectification Network
+- # Abstract
+++ ## Abstract
+```
+
+编号覆盖带编号的章节；样式则用于将无编号的 `Abstract` 或 `References` 从文档标题下拉出来。
+
+默认关闭，因此现有输出保持不变。层级最多到 H6。
 
 ### Hancom Data Loader 集成 — 即将推出
 
@@ -313,12 +417,13 @@ Output in JSON:
 
 | 字段 | 描述 |
 |-------|-------------|
-| `type` | 元素类型：heading、paragraph、table、list、image、caption、formula |
+| `type` | 元素类型：heading、paragraph、table、list、image、caption、formula、form field |
 | `id` | 用于交叉引用的唯一标识符 |
 | `page number` | 从 1 开始的页码引用 |
 | `bounding box` | PDF 点中的 `[left, bottom, right, top]`（72pt = 1 英寸） |
 | `heading level` | 标题深度（1+） |
 | `content` | 提取的文本 |
+| `field role`、`checked` | 表单字段（带 `--use-struct-tree` 的标记 PDF）：`check box` 或 `radio button`；`on`、`off` 或 `neutral` |
 
 [完整 JSON 架构](https://opendataloader.org/docs/reference/json-schema)
 
@@ -326,7 +431,11 @@ Output in JSON:
 
 ### 标签 PDF 支持
 
-当 PDF 具有结构标签时，OpenDataLoader 会提取作者预期的**确切布局** — 无需猜测，无需启发式。标题、列表、表格和阅读顺序都从源文件中保留。
+当 PDF 具有结构标签时，OpenDataLoader 会提取作者预期的**确切布局** — 无需猜测，无需启发式。标题、列表、表格和阅读顺序都从源文件中保留。打印的复选框和单选按钮（带 `PrintField` 属性的 `Form` 元素）在 JSON 中变为 `form field` 元素，在 Markdown 中变为任务列表项（`- [x]`、`- [ ]`）。
+
+> **输出质量取决于标签质量。** 并非所有标记 PDF 都是良好标记的。对于标签稀疏或错误的 PDF，默认启发式模式或 `--hybrid docling-fast` 通常能产生更好的结果。
+
+> **`--use-struct-tree` 优先于 `--hybrid`。** 如果在标记 PDF 上同时设置两者，将使用结构树，**不会**调用混合后端（良好标记的 PDF 已经带有阅读顺序和结构）。如果要用混合后端，请去掉 `--use-struct-tree`。
 
 ```python
 # 一次调用批量处理所有文件 — 每次 convert() 都会启动 JVM 进程，因此重复调用很慢
@@ -353,6 +462,52 @@ PDF 可能包含隐藏的提示注入攻击。OpenDataLoader 会自动过滤：
 # 一次调用批量处理所有文件 — 每次调用都会启动 JVM 进程，因此重复调用很慢
 opendataloader-pdf file1.pdf file2.pdf folder/ --sanitize
 ```
+
+#### 自定义清理规则
+
+要使用自己的规则，通过 `--sanitize-rules`（Python：`sanitize_rules`，Node.js：`sanitizeRules`）提供 JSON 规则文件。该选项也会开启 `--sanitize`。只运行文件中的规则，替代内置规则。
+
+```json
+{
+  "rules": [
+    { "id": "kr-mobile", "pattern": "(?<!\\d)01[016789]-\\d{3,4}-\\d{4}(?!\\d)", "replacement": "010-0000-0000" }
+  ]
+}
+```
+
+```bash
+opendataloader-pdf file1.pdf folder/ --sanitize-rules rules.json
+```
+
+要保留内置规则，请从 [`examples/sanitize-rules/default-rules.json`](examples/sanitize-rules/default-rules.json) 开始。它包含 `--sanitize` 的内置规则。复制它，然后添加、修改或删除规则。如果后续版本更改了内置规则，请将您的副本与新模板进行比较。
+
+每条规则有三个键：
+
+| 键 | 值 |
+|-----|-------|
+| `id` | 1 到 64 个字符，来自 `a-z`、`0-9` 和 `-`。每个 ID 只能出现一次 |
+| `pattern` | Java 正则表达式，1 到 5,000 个字符 |
+| `replacement` | 字面文本，1 到 200 个字符，不能包含控制字符（`$1` 不是分组引用） |
+
+如果规则文件存在以下问题之一，运行会在处理任何文件之前停止：
+
+- 未知或缺失的键，或类型错误的值。
+- 重复或格式错误的规则 ID。
+- 空或无法编译的模式，或空或包含控制字符的替换文本。
+- 超过限制的值：文件大于 1 MiB（1,048,576 字节）、超过 200 条规则，或模式/替换文本过长。
+- 没有任何规则。
+
+错误会给出原因，以及规则或键。
+
+规则的工作方式：
+
+- 所有规则都在每行的原始文本上运行。匹配不能跨行，规则也看不到其他规则的占位符。
+- 如果两个匹配重叠，保留开始位置更早的匹配。如果起始位置相同，保留更长的匹配。如果长度也相同，保留文件中靠前规则的匹配。
+- 规则作用于提取的文本。它们不作用于图像描述、公式或标题等文档元数据。
+
+> **警告：** 模式会在每一行文本上运行，没有时间限制。有些模式非常慢，即使是在很短的行上。例如，带限制的嵌套重复如 `(a{1,20}){1,20}$` 在一行 31 个字符上可能需要数十秒，并且耗时会随行长快速增长。有些模式在长行上会栈溢出，例如 `(a|b)*c`。此时该文件会失败并给出指明规则的错误，运行继续处理下一个文件。只使用您信任的规则文件。在长度与真实文本相当的行上测试每个新模式。
+>
+> `\w` 只匹配 ASCII 字母、数字和 `_`。在 Java 19 及更高版本中，`\b` 使用相同的 ASCII 规则。在 Java 11 到 18 中，`\b` 还会将其他字母（例如韩文）计为单词字符。请在数字周围使用 `(?<!\d)` 和 `(?!\d)`。
 
 [AI 安全指南](https://opendataloader.org/docs/ai-safety)
 
@@ -390,6 +545,27 @@ opendataloader_pdf.convert(
 
 [完整 CLI 选项参考](https://opendataloader.org/docs/reference/cli-options)
 
+### PDF 字节输入，字符串输出
+
+转换内存中的 PDF，并以字符串形式获取输出：
+
+```python
+markdown = opendataloader_pdf.convert_bytes(pdf_bytes)                   # format="markdown"（默认）
+json_text = opendataloader_pdf.convert_bytes(pdf_bytes, format="json", password="...")
+```
+
+```typescript
+import { convertBytes } from '@opendataloader/pdf';
+
+const markdown = await convertBytes(pdfBuffer);                     // format: 'markdown'（默认）
+const jsonText = await convertBytes(pdfBuffer, { format: 'json', pages: '1-3' });
+```
+
+- 每次调用一种格式：`markdown`、`text`、`json` 或 `html`。`convert()` 的其他选项适用，但输出文件夹、`to_stdout` 和图像文件夹除外。
+- 图像默认关闭。使用 `image_output="embedded"`（`imageOutput: 'embedded'`）输出 Base64 图像。
+- 字节会写入一个私有临时文件，调用后删除。每次调用启动一个 Java 进程：处理大量文件时，使用带路径列表的 `convert()` 更快。
+- 对于文件，`convert(..., format="markdown", to_stdout=True)`（`toStdout: true`）也会以字符串形式返回输出。
+
 ## PDF 无障碍与 PDF/UA 转换
 
 **问题**：数百万现有 PDF 缺少结构标签，无法满足无障碍法规（EAA、ADA/Section 508、韩国数字包容法）。手动修复每份文档成本 50–200 美元，无法规模化。
@@ -416,22 +592,33 @@ opendataloader_pdf.convert(
 | 步骤 | 功能 | 状态 | 层级 |
 |------|---------|--------|------|
 | 1. **审计** | 读取现有 PDF 标签，检测无标签 PDF | 已发布 | 免费 |
-| 2. **自动标记 → 标签 PDF** | 为无标签 PDF 生成结构标签 | 2026 年 Q2 推出 | 免费（Apache 2.0） |
+| 2. **自动标记 → 标签 PDF** | 为无标签 PDF 生成结构标签 | 已发布 | 免费（Apache 2.0） |
 | 3. **导出 PDF/UA** | 转换为 PDF/UA-1 或 PDF/UA-2 合规文件 | 💼 可用 | 企业版 |
 | 4. **可视化编辑** | 无障碍工作室 — 审查和修复标签 | 💼 可用 | 企业版 |
 
 > **💼 企业功能** 可根据请求提供。[联系我们](https://opendataloader.org/contact) 开始使用。
 
-### 自动标记预览（2026 年 Q2 推出）
+### 自动标记
+
+从无标签 PDF 生成标签 PDF — 输出是带结构标签（标题、段落、列表、表格、阅读顺序）的屏幕阅读器可读 PDF。
 
 ```python
-# API 形状预览 — 2026 年 Q2 可用
+import opendataloader_pdf
+
+# 无标签 PDF 输入 → 标签 PDF 输出
 opendataloader_pdf.convert(
     input_path=["file1.pdf", "file2.pdf", "folder/"],
     output_dir="output/",
-    auto_tag=True                   # 为无标签 PDF 生成结构标签
+    format="tagged-pdf"
 )
 ```
+
+```bash
+# CLI
+opendataloader-pdf --format tagged-pdf file1.pdf file2.pdf folder/
+```
+
+可与其他格式组合：`format="json,tagged-pdf"`。
 
 ### 端到端合规工作流程
 
@@ -439,14 +626,14 @@ opendataloader_pdf.convert(
 现有 PDF（无标签）
     │
     ▼
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│  1. 审计         │───>│  2. 自动标记    │───>│  3. 导出         │───>│  4. 工作室       │
-│  (检查标签)      │    │  (→ 标签 PDF)   │    │  (PDF/UA)        │    │  (可视化编辑器)  │
-└─────────────────┘    └─────────────────┘    └─────────────────┘    └─────────────────┘
-        │                      │                      │                      │
-        ▼                      ▼                      ▼                      ▼
-  use_struct_tree         auto_tag              PDF/UA export       Accessibility Studio
-  (现已可用)    (2026 年 Q2，Apache 2.0)    (企业版)          (企业版)
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐    ┌──────────────────┐
+│  1. 审计         │───>│  2. 自动标记     │───>│  3. 导出        │───>│  4. 工作室        │
+│  (检查标签)      │    │  (→ 标签 PDF)    │    │  (PDF/UA)       │    │  (可视化编辑器)   │
+└─────────────────┘    └──────────────────┘    └─────────────────┘    └──────────────────┘
+        │                       │                       │                      │
+        ▼                       ▼                       ▼                      ▼
+  use_struct_tree       format="tagged-pdf"      PDF/UA export       Accessibility Studio
+  (现已可用)            (已可用，Apache 2.0)      (企业版)             (企业版)
 ```
 
 [PDF 无障碍指南](https://opendataloader.org/docs/accessibility-compliance)
@@ -455,9 +642,8 @@ opendataloader_pdf.convert(
 
 | 功能 | 时间线 | 层级 |
 |---------|----------|------|
-| **自动标记 → 标签 PDF** — 从无标签 PDF 生成标签 PDF | 2026 年 Q2 | 免费 |
 | **[Hancom Data Loader](https://sdk.hancom.com/en/services/1?utm_source=github&utm_medium=readme&utm_campaign=opendataloader-pdf)** — 企业 AI 文档分析、客户定制模型、基于 VLM 的图表/图像理解、生产级 OCR | 2026 年 Q2-Q3 | 计划中 |
-| **结构验证** — 验证 PDF 标签树 | 2026 年 Q2 | 计划中 |
+| **结构验证** — 验证 PDF 标签树 | 2026 年 Q3 | 计划中 |
 
 [完整路线图](https://opendataloader.org/docs/upcoming-roadmap)
 
@@ -495,11 +681,11 @@ OpenDataLoader [混合模式] 在阅读顺序、表格和标题准确率方面�
 
 ### 它支持扫描 PDF 的 OCR 吗？
 
-支持，通过混合模式。使用 `pip install "opendataloader-pdf[hybrid]"` 安装，使用 `--force-ocr` 启动后端，然后照常处理。通过 `--ocr-lang` 支持多种语言，包括韩语、日语、中文、阿拉伯语等。
+支持，通过混合模式。使用 `pip install "opendataloader-pdf[hybrid]"` 安装，使用 `--force-ocr` 启动后端，然后照常处理。通过 `--ocr-lang` 支持多种语言，包括韩语、日语、中文、阿拉伯语等，并可通过 `--ocr-engine` 选择 OCR 引擎。质量因引擎、语言和文档而异 — 参见[选择 OCR 引擎](#choosing-an-ocr-engine)。
 
 ### 它适用于韩语、日语或中文文档吗？
 
-适用。对于数字 PDF，文本提取开箱即用。对于扫描 PDF，使用混合模式并配合 `--force-ocr --ocr-lang "ko,en"`（或 `ja`、`ch_sim`、`ch_tra`）。即将推出：[Hancom Data Loader](https://sdk.hancom.com/en/services/1?utm_source=github&utm_medium=readme&utm_campaign=opendataloader-pdf) 集成 — 企业级 AI 文档分析，内置生产级 OCR 和针对您的特定文档类型和工作流程优化的客户定制模型。
+适用。对于数字 PDF，文本提取开箱即用。对于扫描 PDF，使用混合模式并配合 `--force-ocr --ocr-lang "ko,en"`（或 `ja`、`ch_sim`、`ch_tra`），并在样本文档上比较 OCR 引擎 — 参见[选择 OCR 引擎](#choosing-an-ocr-engine)。即将推出：[Hancom Data Loader](https://sdk.hancom.com/en/services/1?utm_source=github&utm_medium=readme&utm_campaign=opendataloader-pdf) 集成 — 企业级 AI 文档分析，内置生产级 OCR 和针对您的特定文档类型和工作流程优化的客户定制模型。
 
 ### 它有多快？
 
@@ -544,7 +730,7 @@ OpenDataLoader 在 Markdown 输出中保留标题层级、表格结构和阅读�
 
 ### 是否有自动化的 PDF 无障碍修复工具？
 
-有。OpenDataLoader 是首个端到端自动化 PDF 无障碍的开源工具。与 [PDF Association](https://pdfa.org) 和 [Dual Lab](https://duallab.com)（veraPDF 开发者）协作构建，自动标记遵循 Well-Tagged PDF 规范并使用 veraPDF 进行程序化验证。布局分析引擎检测文档结构（标题、表格、列表、阅读顺序）并自动生成无障碍标签。自动标记（2026 年 Q2）在 Apache 2.0 下将无标签 PDF 转换为标签 PDF — 无专有 SDK 依赖。对于需要完全 PDF/UA 合规的组织，企业附加组件提供 PDF/UA 导出和可视化标签编辑器。这替代了通常每份文档成本 50–200+ 美元的手动修复工作流程。
+有。OpenDataLoader 是首个端到端自动化 PDF 无障碍的开源工具。与 [PDF Association](https://pdfa.org) 和 [Dual Lab](https://duallab.com)（veraPDF 开发者）协作构建，自动标记遵循 Well-Tagged PDF 规范并使用 veraPDF 进行程序化验证。布局分析引擎检测文档结构（标题、表格、列表、阅读顺序）并自动生成无障碍标签。自动标记在 Apache 2.0 下将无标签 PDF 转换为标签 PDF — 无专有 SDK 依赖。使用 `format="tagged-pdf"`（Python/Node.js）或 `--format tagged-pdf`（CLI）。对于需要完全 PDF/UA 合规的组织，企业附加组件提供 PDF/UA 导出和可视化标签编辑器。这替代了通常每份文档成本 50–200+ 美元的手动修复工作流程。
 
 ### 这真的是首个开源 PDF 自动标记工具吗？
 
@@ -552,15 +738,15 @@ OpenDataLoader 在 Markdown 输出中保留标题层级、表格结构和阅读�
 
 ### 如何将现有 PDF 转换为 PDF/UA？
 
-OpenDataLoader 提供端到端管道：审计现有 PDF 的标签（`use_struct_tree=True`），将无标签 PDF 自动标记为标签 PDF（2026 年 Q2，Apache 2.0 免费），并导出为 PDF/UA-1 或 PDF/UA-2（企业附加组件）。自动标记遵循 PDF Association 的 Well-Tagged PDF 规范并使用 veraPDF 验证。自动标记生成标签 PDF；PDF/UA 导出是最后一步。[联系我们](https://opendataloader.org/contact) 进行企业集成。
+OpenDataLoader 提供端到端管道：审计现有 PDF 的标签（`use_struct_tree=True`），将无标签 PDF 自动标记为标签 PDF（`format="tagged-pdf"`，Apache 2.0 免费），并导出为 PDF/UA-1 或 PDF/UA-2（企业附加组件）。自动标记遵循 PDF Association 的 Well-Tagged PDF 规范并使用 veraPDF 验证。自动标记生成标签 PDF；PDF/UA 导出是最后一步。[联系我们](https://opendataloader.org/contact) 进行企业集成。
 
 ### 如何使我的 PDF 符合 EAA 合规性？
 
-欧洲无障碍法案要求在 2025 年 6 月 28 日之前提供无障碍数字产品。OpenDataLoader 支持完整的修复工作流程：审计 → 自动标记 → 标签 PDF → PDF/UA 导出。自动标记遵循 PDF Association 的 Well-Tagged PDF 规范并使用 veraPDF 验证，确保符合标准的输出。自动标记为标签 PDF 将在 Apache 2.0 下开源（2026 年 Q2）。PDF/UA 导出和无障碍工作室是企业附加组件。参见我们的[无障碍指南](https://opendataloader.org/docs/accessibility-compliance)。
+欧洲无障碍法案要求在 2025 年 6 月 28 日之前提供无障碍数字产品。OpenDataLoader 支持完整的修复工作流程：审计 → 自动标记 → 标签 PDF → PDF/UA 导出。自动标记遵循 PDF Association 的 Well-Tagged PDF 规范并使用 veraPDF 验证，确保符合标准的输出。自动标记为标签 PDF 在 Apache 2.0 下开源。PDF/UA 导出和无障碍工作室是企业附加组件。参见我们的[无障碍指南](https://opendataloader.org/docs/accessibility-compliance)。
 
 ### OpenDataLoader PDF 是免费的吗？
 
-核心库**在 Apache 2.0 下开源** — 可免费用于商业用途。这包括所有提取功能（文本、表格、图像、OCR、通过混合模式的公式和图表）、AI 安全过滤器、标签 PDF 支持以及自动标记为标签 PDF（2026 年 Q2）。我们承诺保持核心无障碍管道（布局分析 → 自动标记 → 标签 PDF）免费和开源。企业附加组件（PDF/UA 导出、无障碍工作室）可供需要端到端监管合规的组织使用。
+核心库**在 Apache 2.0 下开源** — 可免费用于商业用途。这包括所有提取功能（文本、表格、图像、OCR、通过混合模式的公式和图表）、AI 安全过滤器、标签 PDF 支持以及自动标记为标签 PDF。我们承诺保持核心无障碍管道（布局分析 → 自动标记 → 标签 PDF）免费和开源。企业附加组件（PDF/UA 导出、无障碍工作室）可供需要端到端监管合规的组织使用。
 
 ### 为什么许可证从 MPL 2.0 更改为 Apache 2.0？
 
