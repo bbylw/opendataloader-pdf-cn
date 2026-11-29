@@ -201,6 +201,76 @@ body::before {
   text-underline-offset: 3px;
 }
 
+/* Docs: heading anchors */
+.docs-prose h2,
+.docs-prose h3 {
+  position: relative;
+  scroll-margin-top: 5.5rem;
+}
+.docs-prose .anchor {
+  position: absolute;
+  right: calc(100% + 0.4rem);
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.docs-prose .anchor::before {
+  content: "#";
+  font-weight: 600;
+}
+.docs-prose h2:hover .anchor,
+.docs-prose h3:hover .anchor,
+.docs-prose .anchor:focus-visible {
+  opacity: 0.75;
+}
+
+/* Docs: code block toolbar spacing */
+.docs-prose .code-block pre {
+  padding: 2.15rem 1.5rem 1.25rem;
+}
+.docs-prose .code-block {
+  scrollbar-width: thin;
+  scrollbar-color: #3a4066 transparent;
+}
+
+/* Docs: table container */
+.docs-prose div.overflow-x-auto {
+  border: 1px solid #252a45;
+  border-radius: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #3a4066 transparent;
+}
+.docs-prose div.overflow-x-auto table {
+  margin: 0;
+}
+.docs-prose div.overflow-x-auto thead th {
+  background: #14172b;
+}
+.docs-prose div.overflow-x-auto tbody tr:hover td {
+  background: rgba(232, 115, 74, 0.05);
+}
+
+/* Docs: blockquote emphasis */
+.docs-prose blockquote {
+  border-radius: 0 10px 10px 0;
+  background: rgba(24, 28, 51, 0.55);
+  padding: 0.35rem 0 0.35rem 1.1rem;
+}
+.docs-prose blockquote p:first-of-type::before,
+.docs-prose blockquote p:last-of-type::after {
+  content: "";
+}
+
+/* Docs: horizontal rule softer */
+.docs-prose hr {
+  border-color: #20253f;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

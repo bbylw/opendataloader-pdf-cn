@@ -41,10 +41,12 @@ const marked = new Marked({
           : hljs.highlight(text, { language: "plaintext" }).value;
 
       const label = language
-        ? `<span class="absolute right-3 top-2 font-mono text-[0.65rem] uppercase tracking-wider text-muted/60">${language}</span>`
+        ? `<span class="font-mono text-[0.65rem] uppercase tracking-wider text-muted/60">${language}</span>`
         : "";
 
-      return `<div class="relative group"><pre><code class="hljs language-${language || "plaintext"}">${highlighted}</code></pre>${label}</div>`;
+      const toolbar = `<div class="absolute right-2.5 top-2.5 flex items-center gap-2 rounded-lg bg-ink/70 px-1.5 py-1 opacity-100 backdrop-blur transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100">${label}<button type="button" data-copy class="cursor-pointer rounded-md border border-border/60 bg-card/80 px-2 py-0.5 font-mono text-[0.65rem] text-muted transition-colors hover:border-accent/50 hover:text-white">复制</button></div>`;
+
+      return `<div class="code-block group relative"><pre><code class="hljs language-${language || "plaintext"}">${highlighted}</code></pre>${toolbar}</div>`;
     },
     heading({ tokens, depth }: Tokens.Heading) {
       const text = this.parser.parseInline(tokens);
