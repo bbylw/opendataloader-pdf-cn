@@ -124,7 +124,7 @@ export default function Landing() {
         <div className="max-w-[1400px] mx-auto px-6 w-full relative">
           <div className="grid lg:grid-cols-[1fr_0.85fr] gap-16 items-center">
             {/* Left */}
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-3 mb-8">
                 <span className="tag bg-accent/15 text-accent">
                   <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
@@ -175,7 +175,7 @@ export default function Landing() {
             </div>
 
             {/* Right — code preview */}
-            <div>
+            <div className="min-w-0">
               <div className="code-block">
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-border/60">
                   <div className="flex gap-1.5">
@@ -189,19 +189,27 @@ export default function Landing() {
                   <code>
                     <span className="text-sky">pip install</span>{" "}
                     <span className="text-accent-light">-U opendataloader-pdf</span>
+                    {"\n\n"}
                     <span className="text-muted">import</span>{" "}
                     <span className="text-white">opendataloader_pdf</span>
+                    {"\n\n"}
                     <span className="text-muted"># 一次调用批量处理</span>
+                    {"\n"}
                     <span className="text-white">opendataloader_pdf</span>.
-                    <span className="text-sky">convert</span>(
+                    <span className="text-sky">convert</span>({"\n"}
+                    {"    "}
                     <span className="text-accent-light">input_path</span>=
                     <span className="text-success">
                       [&quot;file1.pdf&quot;, &quot;folder/&quot;]
                     </span>
-                    ,<span className="text-accent-light">output_dir</span>=
-                    <span className="text-success">&quot;output/&quot;</span>,
+                    ,{"\n"}
+                    {"    "}
+                    <span className="text-accent-light">output_dir</span>=
+                    <span className="text-success">&quot;output/&quot;</span>,{"\n"}
+                    {"    "}
                     <span className="text-accent-light">format</span>=
-                    <span className="text-success">&quot;markdown,json&quot;</span>)
+                    <span className="text-success">&quot;markdown,json&quot;</span>
+                    {"\n"})
                   </code>
                 </pre>
               </div>
@@ -757,7 +765,7 @@ export default function Landing() {
 
           <div className="grid lg:grid-cols-3 gap-6">
             {/* Python */}
-            <div className="reveal bento-card bg-card rounded-2xl border border-border/50 overflow-hidden">
+            <div className="reveal bento-card min-w-0 bg-card rounded-2xl border border-border/50 overflow-hidden">
               <div className="px-6 py-4 border-b border-border/40 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-[#3776ab]/20 flex items-center justify-center">
                   <span className="text-[#f7d44d] font-heading font-bold text-sm">Py</span>
@@ -769,15 +777,21 @@ export default function Landing() {
                   <code>
                     <span className="text-sky">pip install</span>{" "}
                     <span className="text-accent-light">-U opendataloader-pdf</span>
+                    {"\n\n"}
                     <span className="text-muted">import</span>{" "}
                     <span className="text-white">opendataloader_pdf</span>
-                    opendataloader_pdf.<span className="text-sky">convert</span>(
+                    {"\n\n"}
+                    opendataloader_pdf.<span className="text-sky">convert</span>({"\n"}
+                    {"    "}
                     <span className="text-accent-light">input_path</span>=
-                    <span className="text-success">[&quot;file1.pdf&quot;]</span>,
+                    <span className="text-success">[&quot;file1.pdf&quot;]</span>,{"\n"}
+                    {"    "}
                     <span className="text-accent-light">output_dir</span>=
-                    <span className="text-success">&quot;output/&quot;</span>,
+                    <span className="text-success">&quot;output/&quot;</span>,{"\n"}
+                    {"    "}
                     <span className="text-accent-light">format</span>=
-                    <span className="text-success">&quot;markdown,json&quot;</span>)
+                    <span className="text-success">&quot;markdown,json&quot;</span>
+                    {"\n"})
                   </code>
                 </pre>
               </div>
@@ -785,7 +799,7 @@ export default function Landing() {
 
             {/* Node.js */}
             <div
-              className="reveal bento-card bg-card rounded-2xl border border-border/50 overflow-hidden"
+              className="reveal bento-card min-w-0 bg-card rounded-2xl border border-border/50 overflow-hidden"
               style={{ transitionDelay: "0.1s" }}
             >
               <div className="px-6 py-4 border-b border-border/40 flex items-center gap-3">
@@ -799,18 +813,21 @@ export default function Landing() {
                   <code>
                     <span className="text-sky">npm install</span>{" "}
                     <span className="text-accent-light">@opendataloader/pdf</span>
+                    {"\n\n"}
                     <span className="text-muted">import</span> {"{"}{" "}
                     <span className="text-white">convert</span> {"}"}{" "}
                     <span className="text-muted">from</span>{" "}
-                    <span className="text-success">'@opendataloader/pdf'</span>;
+                    <span className="text-success">'@opendataloader/pdf'</span>;{"\n\n"}
                     <span className="text-muted">await</span>{" "}
                     <span className="text-sky">convert</span>(
-                    <span className="text-success">['file1.pdf']</span>, {"{"}
+                    <span className="text-success">['file1.pdf']</span>, {"{\n"}
+                    {"    "}
                     <span className="text-accent-light">outputDir</span>:{" "}
-                    <span className="text-success">'output/'</span>,
+                    <span className="text-success">'output/'</span>,{"\n"}
+                    {"    "}
                     <span className="text-accent-light">format</span>:{" "}
                     <span className="text-success">'markdown,json'</span>
-                    {"}"});
+                    {"\n}"});
                   </code>
                 </pre>
               </div>
@@ -818,7 +835,7 @@ export default function Landing() {
 
             {/* Java */}
             <div
-              className="reveal bento-card bg-card rounded-2xl border border-border/50 overflow-hidden"
+              className="reveal bento-card min-w-0 bg-card rounded-2xl border border-border/50 overflow-hidden"
               style={{ transitionDelay: "0.2s" }}
             >
               <div className="px-6 py-4 border-b border-border/40 flex items-center gap-3">
@@ -831,13 +848,21 @@ export default function Landing() {
                 <pre className="font-mono text-[0.8rem] leading-7">
                   <code>
                     <span className="text-muted">&lt;!-- Maven --&gt;</span>
+                    {"\n"}
                     <span className="text-sky">&lt;dependency&gt;</span>
+                    {"\n  "}
                     <span className="text-accent-light">&lt;groupId&gt;</span>
+                    {"\n    "}
                     <span className="text-success">org.opendataloader</span>
+                    {"\n  "}
                     <span className="text-accent-light">&lt;/groupId&gt;</span>
+                    {"\n  "}
                     <span className="text-accent-light">&lt;artifactId&gt;</span>
+                    {"\n    "}
                     <span className="text-success">opendataloader-pdf-core</span>
+                    {"\n  "}
                     <span className="text-accent-light">&lt;/artifactId&gt;</span>
+                    {"\n"}
                     <span className="text-sky">&lt;/dependency&gt;</span>
                   </code>
                 </pre>
@@ -863,7 +888,7 @@ export default function Landing() {
 
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Workflow diagram */}
-            <div className="reveal">
+            <div className="reveal min-w-0">
               <div className="bg-card rounded-2xl border border-border/50 p-8">
                 <h3 className="font-heading font-semibold text-white mb-8">处理流程</h3>
                 <div className="space-y-6">
@@ -912,7 +937,7 @@ export default function Landing() {
             </div>
 
             {/* Hybrid features */}
-            <div className="reveal space-y-4" style={{ transitionDelay: "0.1s" }}>
+            <div className="reveal min-w-0 space-y-4" style={{ transitionDelay: "0.1s" }}>
               <div className="bg-card rounded-2xl border border-border/50 p-6">
                 <h4 className="font-heading font-semibold text-white mb-2">OCR — 扫描 PDF</h4>
                 <p className="text-sm text-muted mb-3">
